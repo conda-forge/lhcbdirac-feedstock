@@ -1,16 +1,14 @@
 schema_version: 1
 
 context:
-  name: lhcbdirac
   version: "12.0.24"
-  python_min: '3.11'
 
 package:
-  name: ${{ name|lower }}
+  name: lhcbdirac
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/lhcbdirac-${{ version }}.tar.gz
+  url: https://pypi.org/packages/source/l/lhcbdirac/lhcbdirac-${{ version }}.tar.gz
   sha256: a10b00fa408f46428b108e341e90afeef095ab30ce834c95be671e9d0bf7a131
 
 build:
@@ -161,6 +159,9 @@ tests:
       imports:
         - LHCbDIRAC
         - LHCbDIRAC.AccountingSystem
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - python ${{ python_min }}.*
